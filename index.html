@@ -95,6 +95,19 @@
     ul.list .meta{color:var(--muted);font-size:.9rem}
     ul.list p{margin:4px 0 0;color:var(--muted)}
 
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+    .tile{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+    .tile:hover{border-color:var(--muted);transform:translateY(-1px)}
+    .tile h3{margin:0;font-size:1.02rem;font-weight:600;color:var(--text)}
+    .tile p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:500;color:var(--text);background:var(--bg)}
+    .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted))}
+    .chip.flag{color:#e0a43a;border-color:#e0a43a66}
+    .chip.flag::before{background:#e0a43a}
+    .chip.merged{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+    .chip.merged::before{background:var(--accent)}
+
     footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
     footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -164,76 +177,91 @@ rgh screenshot --out .\capture.png</pre>
     <section id="tools">
       <div class="wrap">
         <h2>Other tools</h2>
-        <ul class="list">
-          <li>
-            <a class="title" href="https://github.com/xecli/Xtaf-CLI">Xtaf-CLI</a> <span class="meta">C#</span>
+        <div class="grid">
+          <a class="tile" href="https://github.com/xecli/Xtaf-CLI">
+            <h3>Xtaf-CLI</h3>
             <p>Mounts and recovers Xbox 360 FATX, STFS and GDFX images.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/xecli/x360controller">x360controller</a> <span class="meta">Python</span>
+            <div class="tags"><span class="chip" style="--c:#178600">C#</span></div>
+          </a>
+          <a class="tile" href="https://github.com/xecli/x360controller">
+            <h3>x360controller</h3>
             <p>Controller bridge between Windows, Android and RGH/JTAG consoles.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/xecli/XeCLI-XellFetch">XeCLI-XellFetch</a> <span class="meta">PowerShell</span>
+            <div class="tags"><span class="chip" style="--c:#3572A5">Python</span></div>
+          </a>
+          <a class="tile" href="https://github.com/xecli/XeCLI-XellFetch">
+            <h3>XeCLI-XellFetch</h3>
             <p>XeLL payload that pulls NAND and keyvault data from a console over the network.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/xecli/xenon-soft3d">xenon-soft3d</a> <span class="meta">C, libXenon</span>
+            <div class="tags"><span class="chip" style="--c:#5391FE">PowerShell</span></div>
+          </a>
+          <a class="tile" href="https://github.com/xecli/xenon-soft3d">
+            <h3>xenon-soft3d</h3>
             <p>Software 3D rasterizer for Xbox 360 homebrew, drawing to the Xenos tiled framebuffer.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/xecli/xenasm">xenasm</a> <span class="meta">Python, alpha</span>
+            <div class="tags"><span class="chip" style="--c:#555555">C</span><span class="chip" style="--c:#107C10">libXenon</span></div>
+          </a>
+          <a class="tile" href="https://github.com/xecli/xenasm">
+            <h3>xenasm</h3>
             <p>Builds and decodes Xenos GPU shader microcode. Output is checked against Xenia.</p>
-          </li>
-        </ul>
+            <div class="tags"><span class="chip" style="--c:#3572A5">Python</span><span class="chip flag">alpha</span></div>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="upstream">
       <div class="wrap">
         <h2>Merged upstream</h2>
-        <ul class="list">
-          <li>
-            <a class="title" href="https://github.com/phaserjs/phaser/pull/7342">Phaser #7342</a>
+        <div class="grid">
+          <a class="tile" href="https://github.com/phaserjs/phaser/pull/7342">
+            <h3>Phaser #7342</h3>
             <p>The scale manager no longer refreshes the canvas over and over after the page has been scrolled.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/phaserjs/phaser/pull/7343">Phaser #7343</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f1e05a">JavaScript</span></div>
+          </a>
+          <a class="tile" href="https://github.com/phaserjs/phaser/pull/7343">
+            <h3>Phaser #7343</h3>
             <p>Loader-wide credentials now reach every file that doesn't set its own.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/bfirsh/jsnes/pull/785">jsnes #785</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f1e05a">JavaScript</span></div>
+          </a>
+          <a class="tile" href="https://github.com/bfirsh/jsnes/pull/785">
+            <h3>jsnes #785</h3>
             <p>MMC1 banking for SUROM boards: the selected 256 KB page now survives control and CHR0 writes, and both PRG windows map inside it.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/xenia-canary/xenia-canary/pull/1085">Xenia Canary #1085</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f1e05a">JavaScript</span></div>
+          </a>
+          <a class="tile" href="https://github.com/xenia-canary/xenia-canary/pull/1085">
+            <h3>Xenia Canary #1085</h3>
             <p>Xenos GPU register reset defaults, taken from retail Xbox 360 hardware.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/zeroKilo/XEXLoaderWV/pull/33">XEXLoaderWV #33</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f34b7d">C++</span></div>
+          </a>
+          <a class="tile" href="https://github.com/zeroKilo/XEXLoaderWV/pull/33">
+            <h3>XEXLoaderWV #33</h3>
             <p>PDB, type information and <code>.pdata</code> parsing fixes in the Ghidra XEX loader.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/emoose/idaxex/pull/15">idaxex #15</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#b07219">Java</span></div>
+          </a>
+          <a class="tile" href="https://github.com/emoose/idaxex/pull/15">
+            <h3>idaxex #15</h3>
             <p>XEX loader support for IDA Pro 9.3.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/emoose/idaxex/pull/17">idaxex #17</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f34b7d">C++</span></div>
+          </a>
+          <a class="tile" href="https://github.com/emoose/idaxex/pull/17">
+            <h3>idaxex #17</h3>
             <p>Removed unused Qt helpers from the default Visual Studio build.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/libretro/RetroArch/pull/19256">RetroArch #19256</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#f34b7d">C++</span></div>
+          </a>
+          <a class="tile" href="https://github.com/libretro/RetroArch/pull/19256">
+            <h3>RetroArch #19256</h3>
             <p>Fixed which file is picked when loading content from a ZIP archive.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/rommapp/romm/pull/3945">RomM #3945</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#555555">C</span></div>
+          </a>
+          <a class="tile" href="https://github.com/rommapp/romm/pull/3945">
+            <h3>RomM #3945</h3>
             <p>Platforms with no ROMs now appear in the platform index.</p>
-          </li>
-          <li>
-            <a class="title" href="https://github.com/kododake/AABrowser/pull/51">AABrowser #51</a>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#3572A5">Python</span></div>
+          </a>
+          <a class="tile" href="https://github.com/kododake/AABrowser/pull/51">
+            <h3>AABrowser #51</h3>
             <p>Tabs, themes, display scaling and start pages for the Android Auto browser.</p>
-          </li>
-        </ul>
+            <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#A97BFF">Kotlin</span></div>
+          </a>
+        </div>
       </div>
     </section>
   </main>
