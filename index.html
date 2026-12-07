@@ -130,6 +130,11 @@
     .tile:hover{border-color:rgba(127,207,79,.45);box-shadow:0 8px 30px rgba(16,124,16,.18)}
     .chip{background:rgba(6,9,10,.55);border-color:rgba(255,255,255,.12)}
 
+    section{scroll-margin-top:60px}
+    .card.side{display:flex;align-items:stretch}
+    .card.side img{width:240px;height:auto;object-fit:cover;border-bottom:0;border-right:1px solid rgba(255,255,255,.09)}
+    #xecli{padding:16px 0 56px}
+    @media (max-width:700px){.card.side{flex-direction:column}.card.side img{width:100%;max-height:220px;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}}
     footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
     footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -194,12 +199,18 @@
 
     <section id="xecli">
       <div class="wrap">
-        <h1>XeCLI</h1>
-        <p class="lead">A Windows toolkit for Xbox 360 RGH/JTAG consoles. Use <code>rgh.exe</code> from the command line or XeTerminal on the desktop to connect to a console, inspect executables and memory, move files and run diagnostics.</p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/xecli/xecli/releases/latest">Download</a>
-          <a class="button" href="https://github.com/xecli/xecli/wiki">Documentation</a>
-          <a class="button" href="https://github.com/xecli/xecli">Source</a>
+        <div class="card side">
+          <img src="images/xecli-logo.jpg" alt="XeCLI logo" width="400" height="400">
+          <div class="body">
+            <span class="tag">Flagship</span>
+            <h2>XeCLI</h2>
+            <p>A Windows toolkit for Xbox 360 RGH/JTAG consoles. Use <code>rgh.exe</code> from the command line or XeTerminal on the desktop to connect to a console, inspect executables and memory, move files and run diagnostics.</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/xecli/xecli/releases/latest">Download</a>
+              <a class="button" href="https://github.com/xecli/xecli/wiki">Documentation</a>
+              <a class="button" href="https://github.com/xecli/xecli">Source</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
