@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation · XeCLI</title>
+  <meta name="description" content="Documentation links for XeCLI and the Modern Warfare 3 Xbox 360 projects: CodXe IW5, OpenAssetTools IW5 Xbox 360, Bot Warfare SE, the IW5 Xbox Script Collection, the Starter Pack and the Retro Pack.">
+  <meta name="theme-color" content="#06090a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Documentation · XeCLI">
+  <meta property="og:description" content="Every guide in one place: XeCLI and the Modern Warfare 3 Xbox 360 projects.">
+  <meta property="og:url" content="https://xecli.github.io/docs/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e1013;
+      --surface:#15181d;
+      --line:#262b33;
+      --text:#e6e8eb;
+      --muted:#9aa1ab;
+      --accent:#7fcf4f;
+      --link:#8cc8ff;
+      --maxw:880px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--link)}
+    a:hover{text-decoration-thickness:2px}
+    code,kbd,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.92em}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    header.top{border-bottom:1px solid var(--line)}
+    header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+    .name{font-weight:600;color:var(--text);text-decoration:none}
+    header nav{display:flex;align-items:center;gap:20px;font-size:.95rem}
+    header nav a{color:var(--muted);text-decoration:none}
+    header nav a:hover{color:var(--text)}
+    header nav a.icon{display:inline-flex;align-items:center;color:var(--muted);line-height:0}
+    header nav a.icon:hover{color:var(--text)}
+    header nav a.icon svg{width:18px;height:18px}
+
+    section{padding:56px 0;border-bottom:1px solid var(--line)}
+    section:last-of-type{border-bottom:0}
+    h1{font-size:2.4rem;line-height:1.15;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+    h2{font-size:1.35rem;margin:0 0 20px;font-weight:600}
+    p{margin:0 0 16px}
+    .lead{font-size:1.15rem;color:var(--text);max-width:62ch}
+    .muted{color:var(--muted)}
+
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}
+    .button{
+      display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:6px;
+      color:var(--text);text-decoration:none;font-weight:500;background:var(--surface)
+    }
+    .button:hover{border-color:var(--muted)}
+    .button.primary{background:var(--accent);border-color:var(--accent);color:#0b0d0f}
+
+    figure{margin:0}
+    figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+    figcaption{margin-top:8px;font-size:.85rem;color:var(--muted)}
+
+    dl.features{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:10px 24px;margin:0}
+    dl.features dt{font-weight:600}
+    dl.features dd{margin:0;color:var(--muted)}
+
+    pre{
+      margin:24px 0 0;padding:16px;background:var(--surface);border:1px solid var(--line);
+      border-radius:6px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.7
+    }
+
+    ul.list{list-style:none;margin:0;padding:0}
+    ul.list li{padding:14px 0;border-top:1px solid var(--line)}
+    ul.list li:first-child{border-top:0;padding-top:0}
+    ul.list .title{font-weight:600}
+    ul.list .meta{color:var(--muted);font-size:.9rem}
+    ul.list p{margin:4px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+    .tile{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+    .tile:hover{border-color:var(--muted);transform:translateY(-1px)}
+    .tile h3{margin:0;font-size:1.02rem;font-weight:600;color:var(--text)}
+    .tile p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:500;color:var(--text);background:var(--bg)}
+    .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted))}
+    .chip.flag{color:#e0a43a;border-color:#e0a43a66}
+    .chip.flag::before{background:#e0a43a}
+    .chip.merged{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+    .chip.merged::before{background:var(--accent)}
+    .card{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+    .card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+    .card .body{padding:24px}
+    .card h2{margin:0 0 8px;font-size:1.5rem}
+    .card .tag{display:inline-block;margin-bottom:10px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+    .card .actions{margin:20px 0 0}
+    .actions.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .actions.repos .button{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+
+    /* background */
+    body{background:#06090a}
+    .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .bg .smoke{position:absolute;inset:-15%;background:url(../images/bg-smoke.webp) center/cover;opacity:.75;filter:saturate(1.15);animation:drift 70s ease-in-out infinite alternate}
+    .bg .smoke.b{opacity:.35;transform:scaleX(-1);animation-duration:95s;animation-direction:alternate-reverse;mix-blend-mode:screen}
+    .bg .sweep{position:absolute;inset:-50%;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(16,124,16,.16) 22deg,transparent 60deg,transparent 360deg);animation:spin 40s linear infinite;mix-blend-mode:screen}
+    .bg .shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent 0%,rgba(6,9,10,.55) 60%,#06090a 100%)}
+    .bg canvas{position:absolute;inset:0;width:100%;height:100%}
+    .hero-art{position:absolute;top:0;left:0;right:0;height:820px;z-index:-1;overflow:hidden;pointer-events:none}
+    .hero-art div{position:absolute;inset:0;background:url(../images/bg-soldier.webp) 70% 20%/cover no-repeat;opacity:.5;mix-blend-mode:screen;
+      -webkit-mask-image:radial-gradient(60% 70% at 68% 35%,#000 30%,transparent 75%);mask-image:radial-gradient(60% 70% at 68% 35%,#000 30%,transparent 75%);
+      filter:blur(1.5px) saturate(1.1);animation:breathe 14s ease-in-out infinite}
+    @keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1.05)}100%{transform:translate3d(3%,2%,0) scale(1.15)}}
+    .bg .smoke.b{animation-name:driftb}
+    @keyframes driftb{0%{transform:scaleX(-1) translate3d(-4%,1%,0) scale(1.1)}100%{transform:scaleX(-1) translate3d(4%,-2%,0) scale(1.2)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes breathe{0%,100%{opacity:.42;transform:scale(1.02)}50%{opacity:.58;transform:scale(1.05)}}
+    @media (prefers-reduced-motion:reduce){.bg *,.hero-art div{animation:none!important}.bg canvas{display:none}}
+
+    /* glass */
+    header.top{position:sticky;top:0;z-index:10;background:rgba(8,12,13,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:rgba(255,255,255,.07)}
+    section{border-bottom-color:rgba(255,255,255,.06)}
+    .tile,.card,.button:not(.primary),pre{background:rgba(18,24,26,.5);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:rgba(255,255,255,.09)}
+    .tile:hover{border-color:rgba(127,207,79,.45);box-shadow:0 8px 30px rgba(16,124,16,.18)}
+    .chip{background:rgba(6,9,10,.55);border-color:rgba(255,255,255,.12)}
+
+    section{scroll-margin-top:60px}
+    .card.logo{text-align:center}
+    .card.logo img{width:min(300px,70%);margin:36px auto 4px;border:0;filter:drop-shadow(0 0 18px rgba(127,207,79,.25))}
+    .card.logo .body{max-width:640px;margin:0 auto}
+    .card.logo .actions{justify-content:center}
+    #xecli{padding:32px 0 16px}
+    #iw5{padding:16px 0 56px}
+    header nav .split{width:2px;height:22px;background:repeating-linear-gradient(to bottom,var(--accent) 0 2px,transparent 2px 6px);background-size:2px 12px;opacity:.75;animation:dots 1.2s linear infinite;border-radius:1px}
+    @keyframes dots{to{background-position:0 12px}}
+    @media (prefers-reduced-motion:reduce){header nav .split{animation:none}}
+    footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+    footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+    @media (max-width:600px){
+      h1{font-size:2rem}
+      header nav{gap:14px}
+      header nav .opt{display:none}
+      .actions.repos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .actions.repos .button{padding:8px 6px;font-size:.92rem}
+      dl.features{grid-template-columns:1fr;gap:2px}
+      dl.features dd{margin-bottom:12px}
+    }
+    @media (max-width:360px){.actions.repos{grid-template-columns:1fr}}
+    .docs-list .card{margin-bottom:16px}
+    .docs-list{padding-top:24px}
+    .docs-hero{padding:48px 0 8px}
+    .docs-hero h1{margin:0 0 8px}
+    .card h2 a{color:inherit;text-decoration:none}
+    .card h2 a:hover{text-decoration:underline}
+    dl.features dt a{font-weight:600}
+    .docs-list dl.features{grid-template-columns:210px 1fr}
+    @media (max-width:600px){.docs-list dl.features{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="smoke"></div>
+    <div class="smoke b"></div>
+    <div class="sweep"></div>
+    <div class="shade"></div>
+    <canvas id="embers"></canvas>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../">xecli</a>
+      <nav>
+        <a href="../#xecli">XeCLI</a>
+        <a class="opt" href="../#tools">Tools</a>
+        <a class="opt" href="../#contributions">Contributions</a>
+        <a href="./">Docs</a>
+        <a href="https://github.com/xecli">GitHub</a>
+        <span class="split" aria-hidden="true"></span>
+        <a class="icon" href="/discord" aria-label="Discord" title="Join the XeCLI Discord">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+        </a>
+        <a class="icon" href="https://x.com/SaveEditors" aria-label="X" title="Follow on X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+        </a>
+        <a class="icon" href="https://www.patreon.com/c/XeCLI" aria-label="Patreon" title="Support on Patreon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="docs-hero">
+      <div class="wrap">
+        <h1>Documentation</h1>
+        <p class="muted">Every guide for XeCLI and the Modern Warfare 3 Xbox 360 projects, in one place.</p>
+      </div>
+    </section>
+    <section class="docs-list">
+      <div class="wrap">
+        <div class="card"><div class="body">
+        <h2><a href="https://github.com/xecli/xecli">XeCLI</a></h2>
+        <p class="muted">The Windows toolkit for RGH/JTAG consoles.</p>
+        <dl class="features">
+          <dt><a href="https://github.com/xecli/xecli/wiki/Beginner-Guide">Beginner Guide</a></dt><dd>Install, connect to your console and run your first commands.</dd>
+          <dt><a href="https://github.com/xecli/xecli/wiki/Commands">Commands</a></dt><dd>Every command, with examples.</dd>
+          <dt><a href="https://github.com/xecli/xecli/wiki/FTP-and-File-Transfer">FTP and file transfer</a></dt><dd>Moving files to and from the console.</dd>
+          <dt><a href="https://github.com/xecli/xecli/wiki/Reverse-Engineering">Reverse engineering</a></dt><dd>Using XeCLI with Ghidra and IDA.</dd>
+          <dt><a href="https://github.com/xecli/xecli/wiki/Troubleshooting">Troubleshooting</a></dt><dd>When something does not connect or work.</dd>
+        </dl>
+        </div></div>
+        <div class="card"><div class="body">
+        <h2><a href="https://github.com/xecli/codxe/tree/iw5">CodXe IW5</a></h2>
+        <p class="muted">The console plugin for Modern Warfare 3. Start here for MW3 mods.</p>
+        <dl class="features">
+          <dt><a href="https://github.com/xecli/codxe/blob/iw5/docs/install.md">Install guide</a></dt><dd>Install the plugin on an Xbox 360 or in Xenia, step by step.</dd>
+          <dt><a href="https://github.com/xecli/codxe/blob/iw5/docs/iw5.md">MW3 reference</a></dt><dd>Everything the plugin does in MW3: settings, mods, custom maps and limits.</dd>
+          <dt><a href="https://github.com/xecli/codxe/blob/iw5/docs/from-plutonium.md">Coming from Plutonium</a></dt><dd>What carries over from PC mods, and what is different.</dd>
+          <dt><a href="https://github.com/xecli/codxe/blob/iw5/docs/troubleshooting.md">Troubleshooting</a></dt><dd>Reading codxe.log and fixing the common problems.</dd>
+        </dl>
+        </div></div>
+        <div class="card"><div class="body">
+        <h2><a href="https://github.com/xecli/OpenAssetTools/tree/iw5-xenon">OpenAssetTools IW5 Xbox 360</a></h2>
+        <p class="muted">The PC tools that dump the game's files and build your own mods.</p>
+        <dl class="features">
+          <dt><a href="https://xecli.github.io/OpenAssetTools/guide/getting-started/">Getting started</a></dt><dd>Download the tools and dump your first game file.</dd>
+          <dt><a href="https://xecli.github.io/OpenAssetTools/guide/first-mod/">Tutorial: your first mod.ff</a></dt><dd>Build a mod from scratch and load it on the console.</dd>
+          <dt><a href="https://xecli.github.io/OpenAssetTools/guide/console/">Testing on the console</a></dt><dd>Putting your files on the console and checking them.</dd>
+          <dt><a href="https://xecli.github.io/OpenAssetTools/game-assets/">Game assets</a></dt><dd>Every asset type: scripts, menus, images, sounds, models, weapons, maps.</dd>
+          <dt><a href="https://xecli.github.io/OpenAssetTools/games/iw5-xbox/">IW5 Xbox 360</a></dt><dd>What is special about the Xbox 360 version of MW3.</dd>
+          <dt><a href="https://xecli.github.io/OpenAssetTools/reference/limits-faq/">Limits and FAQ</a></dt><dd>The game's limits and the common questions.</dd>
+        </dl>
+        </div></div>
+        <div class="card"><div class="body">
+        <h2><a href="https://github.com/xecli/iw5-bot-warfare-xenon/tree/xenonse">Bot Warfare SE</a></h2>
+        <p class="muted">Bots for private matches, set up from an in-game menu.</p>
+        <dl class="features">
+          <dt><a href="https://github.com/xecli/iw5-bot-warfare-xenon/tree/xenonse#install">Install and play</a></dt><dd>Copy it to the console and add your first bots.</dd>
+          <dt><a href="https://github.com/xecli/iw5-bot-warfare-xenon/blob/xenonse/docs/menu.md">The host menu</a></dt><dd>Every option of the menu, page by page.</dd>
+          <dt><a href="https://github.com/xecli/iw5-bot-warfare-xenon/blob/xenonse/docs/advanced.md">Advanced settings</a></dt><dd>Settings most hosts never need, the files it reads, building it.</dd>
+          <dt><a href="https://github.com/xecli/iw5-bot-warfare-xenon/blob/xenonse/docs/changes.md">Changes</a></dt><dd>What is new compared with Bot Warfare 2.4.1.</dd>
+        </dl>
+        </div></div>
+        <div class="card"><div class="body">
+        <h2><a href="https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports">IW5 Xbox Script Collection</a></h2>
+        <p class="muted">Resxt's Plutonium scripts, ported to the console.</p>
+        <dl class="features">
+          <dt><a href="https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports#install">Install</a></dt><dd>Copy the scripts you want and turn them on.</dd>
+          <dt><a href="https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports#the-ports">The ports</a></dt><dd>Every script, what it does and how to use it.</dd>
+          <dt><a href="https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports#the-menu">The menu</a></dt><dd>Turning scripts on and off in a match.</dd>
+        </dl>
+        </div></div>
+        <div class="card"><div class="body">
+        <h2>Packs</h2>
+        <dl class="features">
+          <dt><a href="https://github.com/xecli/iw5-xbox-starter-pack">Starter Pack</a></dt><dd>Example mods with their sources. <a href="https://github.com/xecli/iw5-xbox-starter-pack#install">Install</a> · <a href="https://github.com/xecli/iw5-xbox-starter-pack/blob/main/docs/first-mod.md">Your first mod</a> · <a href="https://github.com/xecli/iw5-xbox-starter-pack#the-examples">The examples</a></dd>
+          <dt><a href="https://github.com/xecli/retro-pack/tree/xbox">Retro Pack</a></dt><dd>rtros's trickshot menu for the console. <a href="https://github.com/xecli/retro-pack/tree/xbox#install">Install</a> · <a href="https://github.com/xecli/retro-pack/tree/xbox#controls">Controls</a></dd>
+        </dl>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 XeCLI</span>
+      <span><a href="https://github.com/xecli">GitHub</a> · <a href="https://x.com/SaveEditors">X</a> · <a href="https://www.patreon.com/c/XeCLI">Patreon</a></span>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.getElementById('embers'), x = c.getContext('2d'), w, h, dpr, sparks = [];
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; }
+    function spark(init) {
+      return { x: Math.random() * w, y: init ? Math.random() * h : h + 10 * dpr, r: (Math.random() * 1.4 + .4) * dpr,
+               vy: (Math.random() * .35 + .15) * dpr, vx: (Math.random() - .5) * .2 * dpr, a: Math.random() * .5 + .2,
+               p: Math.random() * 6.28 };
+    }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < 46; i++) sparks.push(spark(true));
+    (function frame() {
+      x.clearRect(0, 0, w, h);
+      for (var i = 0; i < sparks.length; i++) {
+        var s = sparks[i]; s.y -= s.vy; s.p += .02; s.x += s.vx + Math.sin(s.p) * .15 * dpr;
+        if (s.y < -10) sparks[i] = s = spark(false);
+        var fade = Math.min(1, s.y / (h * .35));
+        x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283);
+        x.fillStyle = 'rgba(150,230,110,' + (s.a * fade) + ')'; x.shadowColor = 'rgba(120,220,80,.9)'; x.shadowBlur = 8 * dpr; x.fill();
+      }
+      if (!document.hidden) requestAnimationFrame(frame); else setTimeout(function () { requestAnimationFrame(frame); }, 500);
+    })();
+  })();
+  </script>
+</body>
+</html>
