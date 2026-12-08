@@ -158,6 +158,10 @@
     }
     @media (max-width:360px){.actions.repos{grid-template-columns:1fr}}
     .support .card p{margin:0}
+    .community-row{display:flex;gap:24px;align-items:center;justify-content:space-between}
+    .community-text h2{margin-top:0}
+    .community-widget{width:320px;height:260px;border:0;border-radius:8px;flex:none}
+    @media (max-width:700px){.community-row{flex-direction:column;align-items:stretch}.community-widget{width:100%;max-width:420px;align-self:center}}
   </style>
 </head>
 <body>
@@ -337,6 +341,18 @@ rgh screenshot --out .\capture.png</pre>
             <div class="tags"><span class="chip merged">Merged</span><span class="chip" style="--c:#A97BFF">Kotlin</span></div>
           </a>
         </div>
+      </div>
+    </section>
+    <section class="community">
+      <div class="wrap">
+        <div class="card"><div class="body community-row">
+          <div class="community-text">
+            <h2>Discord</h2>
+            <p>Help with installs, mod requests, and a place to show what you made.</p>
+            <div class="actions"><a class="button primary" href="discord/">Join the server</a></div>
+          </div>
+          <iframe class="community-widget" src="https://discord.com/widget?id=1576179235561808004&amp;theme=dark" title="XeCLI Discord server" loading="lazy" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </div></div>
       </div>
     </section>
     <section class="support">
