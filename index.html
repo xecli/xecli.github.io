@@ -103,6 +103,8 @@
     .card .tag{display:inline-block;margin-bottom:10px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
     .card .actions{margin:20px 0 0}
     #iw5 .body h2,#iw5 .body p{text-align:center}
+    #iw5 .card{position:relative;overflow:hidden;isolation:isolate}
+    #iw5 .card::before{content:"";position:absolute;inset:-24px;z-index:-1;background:url(images/bg-soldier.webp) center 28%/cover no-repeat;filter:blur(5px) brightness(.5) saturate(1.1)}
     .actions.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
     .actions.repos .button{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 
