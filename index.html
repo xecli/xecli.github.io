@@ -102,6 +102,8 @@
     .card h2{margin:0 0 8px;font-size:1.5rem}
     .card .tag{display:inline-block;margin-bottom:10px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
     .card .actions{margin:20px 0 0}
+    .actions.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .actions.repos .button{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 
     /* background */
     body{background:#06090a}
@@ -146,9 +148,12 @@
       h1{font-size:2rem}
       header nav{gap:14px}
       header nav .opt{display:none}
+      .actions.repos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .actions.repos .button{padding:8px 6px;font-size:.92rem}
       dl.features{grid-template-columns:1fr;gap:2px}
       dl.features dd{margin-bottom:12px}
     }
+    @media (max-width:360px){.actions.repos{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -207,7 +212,7 @@
             <span class="tag">New · v1.0.0</span>
             <h2>Modern Warfare 3 mods on Xbox 360</h2>
             <p>Bots for private matches, custom maps, new weapons, camos and skies, and ports of popular PC scripts, for Modern Warfare 3 (title update 24) on a modded Xbox 360. All free, each project with step-by-step install instructions, and PC tools to make your own mods.</p>
-            <div class="actions">
+            <div class="actions repos">
               <a class="button primary" href="https://github.com/xecli/codxe/tree/iw5">CodXe IW5</a>
               <a class="button" href="https://github.com/xecli/iw5-bot-warfare-xenon/tree/xenonse">Bot Warfare SE</a>
               <a class="button" href="https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports">Script Collection</a>
